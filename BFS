@@ -1,0 +1,50 @@
+from collections import deque
+
+def bfs_maze(grid, start, goal):
+    queue = deque([start])
+    visited = {start}
+    parent = {start: None}
+
+    while queue:
+        cell = queue.popleft()
+
+        if cell == goal:
+            path = []
+            while cell is not None:
+                path.insert(0, cell)
+                cell = parent[cell]
+            return path
+
+        row, col = cell
+
+        for n in [
+            (row - 1, col),
+            (row + 1, col),
+            (row, col - 1),
+            (row, col + 1)
+        ]:
+            r, c = n
+
+            inside = 0 <= r < len(grid) and 0 <= c < len(grid[0])
+
+            if inside and grid[r][c] == 0 and n not in visited:
+                visited.add(n)
+                parent[n] = cell
+                queue.append(n)
+
+    return None
+
+
+maze = [
+    [0, 0, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+]
+
+path = bfs_maze(maze, (0, 0), (2, 0))
+
+if path:
+    print("Shortest path:", path)
+    print("Number of steps:", len(path) - 1)
+else:
+    print("No path")
